@@ -21,6 +21,7 @@ const DEFAULT_VEILLE_ITEMS = [
 const DEFAULT_JOBS_OFFERS = VERIFIED_JOB_OFFERS;
 
 const DEFAULT_CREATOR_SHOWCASE = [
+  { id: 'expo-melio', categorie: 'Identité & Logo · Calaméo', titre: 'Melio Pet Sitter : Conception d\'un Logo', technique: 'Dossier complet de création de logo par Callisto (brief, recherches, vectoriel et déclinaisons).', norme: 'Vectoriel pur · Silhouette 1-Bit', image: 'assets/melio_pet_sitter_calameo.jpg', url: 'https://www.calameo.com/books/0067724384bbbb8949cc2' },
   { id: 'expo-1', categorie: 'Illustration & Valeurs', titre: 'Étude Académique & Méthode de Correction Sargent', technique: 'Fusain, pierre noire et rehauts sur papier 300g · Contrôle des 4 bords', norme: 'Notan 5 valeurs · Visée Sight-Size 1:1', image: 'assets/masterclass_sargent_methode_correction.jpg' },
   { id: 'expo-2', categorie: 'Digital Painting & Concept', titre: 'Éclairage Dramatique, Volume & Diffusion Sous-Cutanée', technique: 'Peinture numérique calibrée · Harmonie thermique chaud/froid', norme: 'Espace sRGB / CMJN 300 DPI · Gamut Masking', image: 'assets/session_arcane_fortiche.jpg' },
   { id: 'expo-3', categorie: 'Dessin d\'Ornement & Édition', titre: 'Composition Décorative, Ligne Claire & Harmonie Éditoriale', technique: 'Encrage de précision, pleins et déliés et aquarelle', norme: 'Séparation trait 100% K + Quadrichromie FOGRA39', image: 'assets/session_mucha_art.jpg' },
@@ -281,10 +282,11 @@ function renderCreatorShowcaseView() {
         ${items.map(w => `
           <div class="rounded-2xl bg-[#181b21] border border-[#262b35] overflow-hidden flex flex-col justify-between">
             <div>
+              ${w.image ? `<img src="${w.image}" alt="${w.titre}" onclick="openImageModal('${w.image}')" class="w-full h-44 object-cover cursor-pointer border-b border-[#262b35]">` : ''}
               <div class="p-4 pb-0"><span class="px-2.5 py-0.5 rounded bg-black border border-[#262b35] text-xs font-mono font-bold text-white">${w.categorie}</span></div>
               <div class="p-4 space-y-1.5"><h2 class="text-base font-bold text-white">${w.titre}</h2><p class="text-xs text-slate-300 leading-relaxed">${w.technique}</p></div>
             </div>
-            <div class="px-4 py-2.5 border-t border-[#262b35] bg-[#111317] flex items-center justify-between text-xs font-mono"><span class="text-amber-300 truncate">${w.norme}</span><span class="text-[#f8485e] font-bold shrink-0">Agrandi →</span></div>
+            <div class="px-4 py-2.5 border-t border-[#262b35] bg-[#111317] flex items-center justify-between gap-2 text-xs font-mono"><span class="text-amber-300 truncate">${w.norme}</span>${w.url ? `<a href="${w.url}" target="_blank" rel="noopener noreferrer" class="text-[#f8485e] font-bold shrink-0 hover:underline">Voir Calaméo ↗</a>` : `<span onclick="openImageModal('${w.image}')" class="text-[#f8485e] font-bold shrink-0 cursor-pointer">Agrandir →</span>`}</div>
           </div>
         `).join('')}
       </div>
