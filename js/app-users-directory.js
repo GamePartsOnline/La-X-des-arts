@@ -99,6 +99,48 @@ function renderVisiteurView() {
   if (typeof renderDiscoverMetierWidget === 'function') renderDiscoverMetierWidget();
 }
 
+function renderJpoCalendarSection(schools, jpoMap) {
+  const today = new Date().toISOString().slice(0, 10);
+  const monthNames = { '2026-12': 'Décembre 2026', '2027-01': 'Janvier 2027', '2027-02': 'Février 2027', '2027-03': 'Mars 2027' };
+  const items = schools
+    .map(s => ({ school: s, jpo: s.jpo || jpoMap[s.nom] }))
+    .filter(x => x.jpo?.hasConfirmedDate && (!x.jpo.sortDate || x.jpo.sortDate >= today))
+    .sort((a, b) => (a.jpo.sortDate || '').localeCompare(b.jpo.sortDate || ''));
+  if (!items.length) return '';
+  const groups = {};
+  for (const it of items) {
+    const m = (it.jpo.sortDate || '2027-01').slice(0, 7);
+    (groups[m] ||= []).push(it);
+  }
+  return `
+    <section class="p-6 rounded-2xl bg-[#181b21] border border-[#f8485e]/40 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-[#f8485e] block">Calendrier à jour · ${items.length} Rendez-vous Confirmés</span>
+          <h2 class="text-xl font-bold text-white">Calendrier Chronologique des Journées Portes Ouvertes 2026-2027</h2>
+        </div>
+        <span class="text-xs font-mono text-emerald-400">Mis à jour le ${today}</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        ${Object.entries(groups).map(([ym, list]) => `
+          <div class="p-4 rounded-xl bg-[#111317] border border-[#262b35] space-y-2.5">
+            <h3 class="text-xs font-mono font-bold uppercase text-[#f8485e] border-b border-[#262b35] pb-1.5">${monthNames[ym] || ym}</h3>
+            <ul class="space-y-2.5">
+              ${list.map(({ school, jpo }) => `
+                <li class="text-xs space-y-0.5 border-b border-[#262b35]/60 pb-2 last:border-0 last:pb-0">
+                  <a href="${school.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-[#f8485e] block">${school.nom.split(' (')[0]} ↗</a>
+                  <span class="text-emerald-300 font-mono block">${jpo.dates}</span>
+                  <span class="text-slate-400 block">${jpo.lieu}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  `;
+}
+
 // 2. ANNUAIRE INTERACTIF DES ÉCOLES, SITES & FORMATIONS CPF AVEC TARIFS ET EXPLICATIONS
 function renderEcolesDirectoryPage(preserveFocus = false) {
   const container = document.getElementById('ecoles-workspace-container');
@@ -172,6 +214,8 @@ function renderEcolesDirectoryPage(preserveFocus = false) {
         </form>
         ${activeRole === 'admin' ? `<form onsubmit="saveTutoAffiliateKey(event)" class="pt-2 border-t border-[#262b35] flex flex-wrap items-center gap-2 text-xs"><span class="text-slate-400 font-mono">Admin · Clé d'affiliation Tuto.com :</span><input name="tutoKey" value="${affKey.replace(/"/g, '&quot;')}" placeholder="Code affilié Tuto.com" class="px-3 py-1.5 rounded-lg bg-[#111317] border border-[#262b35] text-white text-xs"><button type="submit" class="px-3 py-1.5 rounded-lg bg-[#262b35] hover:bg-[#f8485e] text-white font-bold">Enregistrer</button></form>` : ''}
       </div>
+
+      ${renderJpoCalendarSection(schools, jpoMap)}
 
       ${filtered.length === 0 ? `
         <div class="p-8 rounded-2xl bg-[#181b21] border border-[#262b35] text-center space-y-3"><p class="text-base font-bold text-white">Aucun établissement ne correspond à votre recherche.</p><button onclick="resetEcolesFilters()" class="px-4 py-2 rounded-xl bg-[#f8485e] text-white text-xs font-bold">Réinitialiser tous les filtres</button></div>
