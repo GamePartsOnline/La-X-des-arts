@@ -217,33 +217,8 @@ function renderStagiaireDashboard() {
         </div>
       </section>
 
-      <!-- 4. Accès rapide aux cours autorisés pour ce profil -->
-      <section class="p-6 rounded-2xl bg-[#181b21] border border-[#262b35] space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262b35] pb-3">
-          <div>
-            <h2 class="text-lg font-bold text-white">Mes Cours Techniques Ouverts (${allowedCourses.length} cours disponibles)</h2>
-            <p class="text-xs text-slate-400">Cliquez sur un cours pour étudier la planche et remettre votre fichier d'exercice.</p>
-          </div>
-        </div>
-        ${allowedCourses.length === 0 ? `
-          <p class="text-sm text-amber-300 py-4">Aucun cours n'est encore activé sur votre profil. L'Administrateur doit valider votre accès aux cours.</p>
-        ` : `
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            ${allowedCourses.map(c => `
-              <button type="button" onclick="showTab('cours'); selectCourse('${c.id}');" class="p-4 rounded-xl bg-[#111317] hover:bg-[#1f242d] border border-[#262b35] hover:border-[#f8485e] text-left transition-all flex flex-col justify-between gap-2">
-                <div>
-                  <span class="text-xs font-mono font-bold ${c.discipline === 'dessin' ? 'text-[#f8485e]' : 'text-sky-400'}">${c.blocLabel.split('·')[0].trim()}</span>
-                  <h3 class="text-sm font-bold text-white mt-0.5">${c.title}</h3>
-                </div>
-                <span class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-[#262b35] w-full">
-                  <span>Durée : ${c.duration}</span>
-                  <span class="text-white font-semibold">Étudier →</span>
-                </span>
-              </button>
-            `).join('')}
-          </div>
-        `}
-      </section>
+      <!-- 4. Accès rapide aux cours autorisés avec coche Fait et progression -->
+      ${typeof renderStagiaireCoursesProgressSection === 'function' ? renderStagiaireCoursesProgressSection(allowedCourses) : ''}
 
       <!-- 5. Cahiers d'Exercices 07, 08, 09, 10 (1 seul validé L-01 d'exemple) -->
       <section class="space-y-4">

@@ -52,6 +52,7 @@ function showTab(tabId) {
   if (tabId === 'cours' && typeof renderCourses === 'function') renderCourses();
   if (tabId === 'techniques' && typeof renderTechniquesView === 'function') renderTechniquesView();
   if (tabId === 'metiers' && typeof renderMetiersView === 'function') renderMetiersView();
+  if (tabId === 'parcours' && typeof renderParcoursEleveView === 'function') renderParcoursEleveView();
   if (tabId === 'ecoles' && typeof renderEcolesDirectoryPage === 'function') renderEcolesDirectoryPage();
   if (tabId === 'veille' && typeof renderVeilleView === 'function') renderVeilleView();
   if (tabId === 'bugs' && typeof renderBugReports === 'function') renderBugReports();

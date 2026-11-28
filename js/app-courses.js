@@ -2,6 +2,63 @@
 // VUE COURS ÉPURÉE, LISIBLE & FILTRÉE SELON LE PROFIL DE L'UTILISATEUR
 // =====================================================================
 
+function getCompletedCoursesSet() {
+  try { return new Set(JSON.parse(localStorage.getItem('croisee_completed_courses_v1') || '[]')); } catch { return new Set(); }
+}
+
+function toggleCourseDone(courseId) {
+  const done = getCompletedCoursesSet();
+  if (done.has(courseId)) done.delete(courseId);
+  else done.add(courseId);
+  try { localStorage.setItem('croisee_completed_courses_v1', JSON.stringify([...done])); } catch {}
+  if (typeof renderCourses === 'function') renderCourses();
+  if (typeof renderStagiaireDashboard === 'function') renderStagiaireDashboard();
+}
+
+function renderStagiaireCoursesProgressSection(allowedCourses) {
+  const done = getCompletedCoursesSet();
+  const doneCount = allowedCourses.filter(c => done.has(c.id)).length;
+  const pct = allowedCourses.length ? Math.round((doneCount / allowedCourses.length) * 100) : 0;
+  return `
+    <section class="p-6 rounded-2xl bg-[#181b21] border border-[#262b35] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#262b35] pb-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">Mes Cours & Progression (${doneCount} / ${allowedCourses.length} faits · ${pct}%)</h2>
+          <p class="text-xs text-slate-400">Cochez « Fait » au fur et à mesure de votre avancée, ou ouvrez un cours pour l'étudier.</p>
+        </div>
+        <div class="w-44 h-2.5 rounded-full bg-[#111317] border border-[#262b35] overflow-hidden">
+          <div class="h-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
+        </div>
+      </div>
+      ${allowedCourses.length === 0 ? `<p class="text-sm text-amber-300 py-4">Aucun cours n'est encore activé sur votre profil.</p>` : `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${allowedCourses.map(c => {
+            const isDone = done.has(c.id);
+            const bloc = (c.blocLabel || (c.discipline === 'dessin' ? 'Pôle Dessin' : 'Pôle Graphisme')).split('·')[0].trim();
+            return `
+              <div class="p-4 rounded-xl bg-[#111317] border ${isDone ? 'border-emerald-500/50' : 'border-[#262b35]'} flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="cursor-pointer" onclick="showTab('cours'); selectCourse('${c.id}');">
+                    <span class="text-xs font-mono font-bold ${c.discipline === 'dessin' ? 'text-[#f8485e]' : 'text-sky-400'}">${bloc} · ${c.num || ''}</span>
+                    <h3 class="text-sm font-bold text-white mt-0.5 hover:text-[#f8485e]">${c.title}</h3>
+                  </div>
+                  <button type="button" onclick="toggleCourseDone('${c.id}')" title="Marquer comme fait" class="px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 border transition-all ${isDone ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-[#181b21] border-[#262b35] text-slate-400 hover:text-white'}">
+                    ${isDone ? '✓ Fait' : 'À faire'}
+                  </button>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-[#262b35] text-xs">
+                  <span class="text-slate-400">${c.duration}</span>
+                  <button type="button" onclick="showTab('cours'); selectCourse('${c.id}');" class="text-white font-semibold hover:underline">Étudier →</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `}
+    </section>
+  `;
+}
+
 function setDisciplineFilter(disc) {
   currentDiscipline = disc;
   renderCourses();
@@ -50,31 +107,39 @@ function renderCourses() {
   }
 
   const themes = window.THEMES_PROGRAMME_DATA || [];
-  const currentTheme = themes.find(t => (t.coursIds || []).includes(currentCourse.id)) || themes[0] || { code: 'Thème 1', titre: 'Observation', norme: 'Atelier' };
+  const currentTheme = themes.find(t => (t.coursIds || []).includes(currentCourse.id)) || { code: currentCourse.num || 'Module', titre: currentCourse.blocLabel || 'Atelier', norme: 'Atelier' };
+  const doneSet = getCompletedCoursesSet();
+  const isCurrentDone = doneSet.has(currentCourse.id);
+  const doneTotal = authorized.filter(c => doneSet.has(c.id)).length;
   const currentIndex = authorized.findIndex(c => c.id === currentCourse.id);
   const prevCourse = currentIndex > 0 ? authorized[currentIndex - 1] : null;
   const nextCourse = currentIndex < authorized.length - 1 ? authorized[currentIndex + 1] : null;
   const customCourses = typeof backendCustomCourses !== 'undefined' ? backendCustomCourses : [];
   const esc = typeof escapeBackend === 'function' ? escapeBackend : (v => String(v ?? ''));
+  const themedIds = new Set(themes.flatMap(t => t.coursIds || []));
+  const extraCourses = authorized.filter(c => !themedIds.has(c.id));
 
   detailEl.innerHTML = `
     <div class="max-w-4xl mx-auto space-y-6">
-      <!-- Barre de sélection directe et épurée (1 seule ligne, sans pavé de texte) -->
       <div class="p-4 rounded-xl bg-[#181b21] border border-[#262b35] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 flex-1 min-w-[240px]">
-          <label for="course-quick-select" class="text-xs font-semibold text-slate-400 whitespace-nowrap">Choisir un cours :</label>
+          <label for="course-quick-select" class="text-xs font-semibold text-slate-400 whitespace-nowrap">Cours (${doneTotal}/${authorized.length} faits) :</label>
           <select id="course-quick-select" onchange="selectCourse(this.value)" class="flex-1 px-3.5 py-2 rounded-lg bg-[#111317] border border-[#262b35] text-sm font-medium text-white focus:outline-none focus:border-sky-500">
             ${themes.map(th => {
               const thCourses = (th.coursIds || []).map(cid => authorized.find(c => c.id === cid)).filter(Boolean);
               if (!thCourses.length) return '';
               return `<optgroup label="${th.code} - ${th.titre}">
-                ${thCourses.map(c => `<option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>${c.num} · ${c.title}</option>`).join('')}
+                ${thCourses.map(c => `<option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>${doneSet.has(c.id) ? '✓ ' : ''}${c.num} · ${c.title}</option>`).join('')}
               </optgroup>`;
             }).join('')}
+            ${extraCourses.length ? `<optgroup label="Bloc 7 - Outils Avancés & Plurimédia">
+              ${extraCourses.map(c => `<option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>${doneSet.has(c.id) ? '✓ ' : ''}${c.num} · ${c.title}</option>`).join('')}
+            </optgroup>` : ''}
           </select>
         </div>
 
         <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleCourseDone('${currentCourse.id}')" class="px-3.5 py-2 rounded-lg text-xs font-bold border transition-all ${isCurrentDone ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-[#111317] border-[#262b35] text-slate-200 hover:border-[#f8485e]'}">${isCurrentDone ? '✓ Fait' : 'Marquer Fait'}</button>
           ${prevCourse ? `<button onclick="selectCourse('${prevCourse.id}')" class="px-3.5 py-2 rounded-lg bg-[#111317] hover:bg-[#252a36] border border-[#262b35] text-sm font-medium text-slate-200 transition-all">← ${prevCourse.num}</button>` : ''}
           <span class="text-xs text-slate-400 font-mono px-2">${currentIndex + 1} / ${authorized.length}</span>
           ${nextCourse ? `<button onclick="selectCourse('${nextCourse.id}')" class="px-3.5 py-2 rounded-lg bg-[#111317] hover:bg-[#252a36] border border-[#262b35] text-sm font-medium text-slate-200 transition-all">${nextCourse.num} →</button>` : ''}

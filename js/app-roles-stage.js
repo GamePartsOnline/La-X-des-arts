@@ -115,8 +115,9 @@ function getRoleNavTabs(role) {
     return [
       { id: 'admin', label: 'Administration & Tuteur' },
       { id: 'cours', label: 'Programme des Cours' },
+      { id: 'parcours', label: 'Parcours Élève' },
       { id: 'metiers', label: '24 Métiers' },
-      { id: 'ecoles', label: 'Écoles & Tarifs (26)' },
+      { id: 'ecoles', label: 'Écoles & Tarifs' },
       { id: 'veille', label: 'ACTU & NEWS' },
       { id: 'bugs', label: 'Signaler un bug' },
       { id: 'jobs', label: 'JOBS & STAGES' },
@@ -127,9 +128,10 @@ function getRoleNavTabs(role) {
     return [
       { id: 'stagiaire', label: 'Suivi Stage (J01-J20)' },
       { id: 'cours', label: 'Mes Cours' },
+      { id: 'parcours', label: 'Parcours Élève' },
       { id: 'techniques', label: 'Techniques' },
       { id: 'metiers', label: '24 Métiers' },
-      { id: 'ecoles', label: 'Écoles & Tarifs (26)' },
+      { id: 'ecoles', label: 'Écoles & Tarifs' },
       { id: 'veille', label: 'ACTU & NEWS' },
       { id: 'bugs', label: 'Signaler un bug' },
       { id: 'jobs', label: 'JOBS & STAGES' }
@@ -138,8 +140,9 @@ function getRoleNavTabs(role) {
   // Rôle visiteur : page limitée (pas d'accès aux cours privés ni à l'administration)
   return [
     { id: 'visiteur', label: 'Accueil Visiteur' },
+    { id: 'parcours', label: 'Parcours Élève' },
     { id: 'metiers', label: '24 Métiers' },
-    { id: 'ecoles', label: 'Écoles & Tarifs (26)' },
+    { id: 'ecoles', label: 'Écoles & Tarifs' },
     { id: 'veille', label: 'ACTU & NEWS' },
     { id: 'bugs', label: 'Signaler un bug' },
       { id: 'jobs', label: 'JOBS & STAGES' },
