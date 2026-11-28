@@ -45,6 +45,9 @@ export const server=createServer(async(req,res)=>{
   const rows=db.prepare('SELECT course_id,payload,updated_by,updated_at FROM course_overrides').all();
   return json(res,200,rows.map(r=>({courseId:r.course_id,...JSON.parse(r.payload),updatedBy:r.updated_by,updatedAt:r.updated_at})));
  }
+ if(path==='/api/news'&&req.method==='GET'){
+  return handleExtendedApiRoutes(req,res,url,path,user(req)||null,isStaff,body,json,fail);
+ }
  if(path.startsWith('/api/')){
  if(!['GET','HEAD'].includes(req.method)){
  const origin=req.headers.origin;

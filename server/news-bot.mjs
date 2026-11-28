@@ -164,7 +164,7 @@ export async function handleExtendedApiRoutes(req, res, url, path, u, isStaff, b
   // 2. BLOG D'ACTUALITÉS PAR ORDRE D'ARRIVÉE, CASE "J'AI LU" & BOT QUOTIDIEN (/api/news)
   if (path === '/api/news' && req.method === 'GET') {
     const articles = db.prepare('SELECT * FROM news_articles ORDER BY arrival_order DESC, published_at DESC').all();
-    const readIds = new Set(db.prepare('SELECT article_id FROM news_reads WHERE user_id=?').all(u.id).map(r => r.article_id));
+    const readIds = u?.id ? new Set(db.prepare('SELECT article_id FROM news_reads WHERE user_id=?').all(u.id).map(r => r.article_id)) : new Set();
     const lastBot = db.prepare('SELECT * FROM bot_runs ORDER BY id DESC LIMIT 1').get();
     const enriched = articles.map((a, idx) => ({
       id: a.id, cat: a.cat, badge: a.badge, titre: a.titre, sourceNom: a.source_nom, sourceUrl: a.source_url,
