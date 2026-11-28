@@ -3,20 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La Croisée des Arts · Nouvelle façon d'apprendre gratuitement !</title>
+  <title>La Croisée des Arts · Cours de dessin, graphisme et orientation</title>
+  <meta name="description" content="Plateforme gratuite d'apprentissage du dessin d'observation, du graphisme et du prépresse RPIP : 26 cours, 24 fiches métiers, annuaire des écoles, JPO 2026-2027 et offres de stages.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://laxdesarts.gposarl.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="La Croisée des Arts">
+  <meta property="og:title" content="La Croisée des Arts · Cours de dessin, graphisme et orientation">
+  <meta property="og:description" content="26 cours de dessin et graphisme, 24 fiches métiers, annuaire des écoles avec tarifs et JPO 2026-2027, actualités élèves et offres de stages.">
+  <meta property="og:url" content="https://laxdesarts.gposarl.com/">
+  <meta property="og:image" content="https://laxdesarts.gposarl.com/assets/atelier_demo_digital_painting.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La Croisée des Arts · Cours de dessin, graphisme et orientation">
+  <meta name="twitter:description" content="26 cours de dessin et graphisme, 24 fiches métiers, annuaire des écoles et JPO 2026-2027.">
+  <meta name="twitter:image" content="https://laxdesarts.gposarl.com/assets/atelier_demo_digital_painting.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"La Croisée des Arts","url":"https://laxdesarts.gposarl.com/","description":"Plateforme de formation au dessin, au graphisme et à la chaîne graphique RPIP, annuaire des écoles et orientation métiers d'art."}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
             mono: ['"Roboto Mono"', 'ui-monospace', 'monospace'],
-            serif: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+            serif: ['"Montserrat"', 'system-ui', 'sans-serif']
           },
           colors: {
             primary: '#f8485e'
@@ -27,23 +42,43 @@
   </script>
   <style>
     :root {
-      --bg-canvas: #111317;
-      --bg-card: #181b21;
-      --border-main: #262b35;
+      --bg-canvas: #0d0f13;
+      --bg-card: #161922;
+      --bg-subcard: #1d212d;
+      --border-main: #2b3142;
       --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
+      --text-muted: #d8e0ec;
       --accent-primary: #f8485e;
     }
 
     body {
-      background-color: #111317 !important;
+      background-color: #0d0f13 !important;
       color: #f8fafc;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      line-height: 1.6;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
     .font-mono, code, pre {
       font-family: 'Roboto Mono', monospace;
+    }
+
+    .text-\[10px\], .text-\[11px\] {
+      font-size: 0.78rem !important;
+      line-height: 1.45 !important;
+    }
+
+    .text-xs {
+      font-size: 0.84rem !important;
+      line-height: 1.55 !important;
+    }
+
+    .text-slate-400 {
+      color: #a8b3c7 !important;
+    }
+
+    .text-slate-300 {
+      color: #d8e0ec !important;
     }
 
     .gold-pill-active,
@@ -58,22 +93,26 @@
 
     .card-black,
     .bg-\[\#15171c\],
+    .bg-\[\#181b21\],
     .bg-\[\#1b1e24\],
     .bg-\[\#1f2233\] {
-      background-color: #181b21 !important;
-      border-color: #262b35 !important;
+      background-color: #161922 !important;
+      border-color: #2b3142 !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     .bg-\[\#0e0f12\],
+    .bg-\[\#111317\],
     .bg-\[\#131417\] {
-      background-color: #111317 !important;
-      border-color: #262b35 !important;
+      background-color: #1c202c !important;
+      border-color: #2e3548 !important;
     }
 
     .border-\[\#23262f\],
+    .border-\[\#262b35\],
     .border-\[\#272b35\],
     .border-\[\#2b3553\] {
-      border-color: #262b35 !important;
+      border-color: #2b3142 !important;
     }
 
     ::-webkit-scrollbar {
@@ -228,7 +267,9 @@
   <script src="js/app-techniques-view.js"></script>
   <script src="js/metiers-data-01.js"></script>
   <script src="js/metiers-data-02.js"></script>
+  <script src="js/schools-extra-data.js"></script>
   <script src="js/metiers-data.js"></script>
+  <script src="js/jpo-data.js"></script>
   <script src="js/app-metiers-view.js"></script>
   <script src="js/jobs-verified.js"></script>
   <script src="js/app-veille-showcase.js"></script>

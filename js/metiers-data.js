@@ -231,7 +231,50 @@ const SCHOOLS_DIRECTORY_DATA = [
     tarif: "Plafond CPF Répertoire Spécifique : 1 500 € max + Ticket modérateur 150 €",
     pourquoiTarif: "Toute formation courte aux logiciels Adobe financée par le CPF doit obligatoirement inclure le passage d'une certification du Répertoire Spécifique (TOSA ou Adobe Certified Professional).",
     cursus: "Évaluation adaptative sur 1000 points attestant du niveau opérationnel (Initial, Basique, Opérationnel, Avancé, Expert) sur Illustrator, Photoshop et InDesign"
-  }
+  },
+  {
+    nom: "Lycée Polyvalent Georges Brière", url: "https://www.lycee-georges-briere.fr/", categorie: "Lycée Public des Métiers du Graphisme", statut: "public",
+    secteur: "grand-est", secteurs: ["grand-est"], ville: "Reims", diplomes: ["Bac Pro RPIP (Options PG & PI)", "BTS ERPC"],
+    tarif: "0 € / an (Gratuit · Voie scolaire ou apprentissage CFA)",
+    pourquoiTarif: "Établissement public de l'Éducation nationale : scolarité gratuite, et formation rémunérée en apprentissage via le CFA académique associé.",
+    cursus: "Bac Pro Réalisation de Produits Imprimés et Plurimédia (Productions Graphiques & Productions Imprimées), BTS Études de Réalisation d'un Projet de Communication"
+  },
+  {
+    nom: "IUT de Troyes (BUT MMI · URCA)", url: "https://www.iut-troyes.univ-reims.fr/", categorie: "IUT Public Universitaire (Parcoursup)", statut: "public",
+    secteur: "grand-est", secteurs: ["grand-est"], ville: "Troyes", diplomes: ["BUT MMI (Grade Licence · 180 ECTS)"],
+    tarif: "~178 € / an (0 € boursiers · 0 € en alternance dès BUT2)",
+    pourquoiTarif: "Établissement public rattaché à l'Université de Reims Champagne-Ardenne : droits nationaux universitaires réglementés et gratuité en alternance.",
+    cursus: "BUT Métiers du Multimédia et de l'Internet : Création numérique, Design d'expérience, Stratégie de communication et Développement web"
+  },
+  {
+    nom: "MJM Graphic Design (Campus de Reims)", url: "https://www.mjm-design.com/", categorie: "École Privée de Design & Arts Appliqués", statut: "prive",
+    secteur: "grand-est", secteurs: ["grand-est", "multi-campus"], ville: "Reims (et réseau national)", diplomes: ["Prépa Arts Appliqués", "Bachelors & Titres RNCP Niv. 5/6"],
+    tarif: "Sur devis selon cursus (initial, alternance ou reconversion)",
+    pourquoiTarif: "École privée hors Parcoursup : les frais financent les ateliers pratiques en petits effectifs, le matériel studio et l'accompagnement individuel (alternance possible).",
+    cursus: "Design Graphique, Infographie, Motion Design & Montage Vidéo, Architecture d'Intérieur, Design de Mode, Photographie"
+  },
+  {
+    nom: "e-artsup", url: "https://www.e-artsup.net/", categorie: "École Supérieure de Création Visuelle (IONIS)", statut: "prive",
+    secteur: "multi-campus", secteurs: ["multi-campus", "ile-de-france", "auvergne-rhone-alpes", "nouvelle-aquitaine", "grand-est", "occitanie-sud", "ouest"], ville: "11 campus (Paris, Strasbourg, Lyon, Bordeaux, Lille, Nantes, Toulouse, etc.)", diplomes: ["Bachelors RNCP", "Mastères RNCP"],
+    tarif: "7 590 € à 8 790 € / an (ou 0 € en alternance)",
+    pourquoiTarif: "École supérieure privée du Groupe IONIS : les frais financent les équipements 2D/3D/Jeu vidéo et les projets encadrés par des professionnels (prise en charge OPCO en alternance).",
+    cursus: "Direction Artistique, Cinéma d'Animation 2D/3D, Game Art & Jeu Vidéo, Motion Design"
+  },
+  {
+    nom: "École Blot (Reims)", url: "https://www.ecole-blot.com/", categorie: "École Privée des Métiers d'Art & Décoration", statut: "prive",
+    secteur: "grand-est", secteurs: ["grand-est"], ville: "Reims", diplomes: ["Peintre en Décor", "Décorateur d'Intérieur", "Prépa Art"],
+    tarif: "3 900 € à 7 900 €+ selon le cursus (devis personnalisé)",
+    pourquoiTarif: "Établissement privé historique fondé en 1925 (hors budget public) : les frais couvrent les ateliers pratiques de peinture décorative, les matériaux et le suivi technique.",
+    cursus: "Peintre en Décor (trompe-l'œil, faux-bois, faux-marbres, dorure, patines), Décorateur d'Intérieur et Préparation Artistique aux écoles d'art"
+  },
+  {
+    nom: "ÉSAD de Reims", url: "https://www.esad-reims.fr/", categorie: "École Supérieure d'Art & Design Publique", statut: "public",
+    secteur: "grand-est", secteurs: ["grand-est"], ville: "Reims", diplomes: ["DNA (Grade Licence)", "DNSEP (Grade Master)"],
+    tarif: "Droits nationaux Culture (0 € boursiers · Concours 55 €)",
+    pourquoiTarif: "Établissement public sous tutelle du Ministère de la Culture : seuls les droits nationaux réglementés s'appliquent (admission via Parcoursup et concours).",
+    cursus: "Option Art, Option Design (Design Graphique & Numérique, Design Objet & Espace, Design & Culinaire)"
+  },
+  ...(typeof SCHOOLS_EXTRA_DATA !== 'undefined' ? SCHOOLS_EXTRA_DATA : [])
 ];
 
 const THEMES_PROGRAMME_DATA = [

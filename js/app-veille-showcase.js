@@ -14,7 +14,8 @@ const DEFAULT_VEILLE_ITEMS = [
   { id: 'veille-5', cat: 'logiciels', date: '2026-11-02 · BD & Peinture', badge: 'Digital Painting Open-Source', titre: 'Krita 5.3 / 6.0 (Qt6) & Clip Studio Paint 3.x : Texte sur canevas et HDR', sourceNom: 'Krita Foundation & Celsys', sourceUrl: 'https://krita.org/', norme: 'Profils ICC CMJN / sRGB · Trait noir 600-1200 DPI pour la BD', resume: 'Krita modernise son moteur de texte directement sur le canevas et migre vers Qt6. Clip Studio Paint renforce ses outils de pose 3D anatomique et d\'export prépresse pour la bande dessinée.' },
   { id: 'veille-6', cat: 'normes', date: '2026-10-28 · Standard Web', badge: 'Norme Web & UI Design', titre: 'Norme d\'Accessibilité W3C WCAG 2.2 & Directive Européenne Accessibilité', sourceNom: 'W3C WAI', sourceUrl: 'https://www.w3.org/WAI/standards-guidelines/wcag/', norme: 'Contraste AA >= 4.5:1 (AAA >= 7:1) · Cibles tactiles >= 24px/44px', resume: 'Tout designer UI/UX et graphiste web doit vérifier mathématiquement le contraste typographique (minimum 4.5:1 pour le texte courant) et la taille minimale des zones cliquables.' },
   { id: 'veille-7', cat: 'atelier', date: '2026-11-08 · Atelier GPO', badge: 'Impression-Découpe 1:1', titre: 'Flux Roland VersaWorks & Tracés Vectoriels CutContour / Tons Métalliques', sourceNom: 'Roland DG Academy', sourceUrl: 'https://www.rolanddg.eu/fr', norme: 'Ton direct CutContour (100% M, 0.25 pt) · Overbleed 2 à 10 mm', resume: 'En atelier de signalétique et d\'habillage de bornes d\'arcade 1:1, la fiabilité de la découpe vinyle repose sur un tracé vectoriel nommé exactement CutContour en ton direct, avec ponts de 1.5 à 2 mm pour les pochoirs.' },
-  { id: 'veille-8', cat: 'art', date: '2026-11-04 · Écoles d\'Art', badge: 'Pédagogie & Admissions', titre: 'L\'hybridation Papier Traditionnel & Numérique dans les Écoles Supérieures', sourceNom: 'GOBELINS & Estienne', sourceUrl: 'https://www.gobelins.fr/', norme: 'Carnet de croquis physique obligatoire avant toute modélisation ou PAO', resume: 'Les jurys d\'admission et les studios (Fortiche, Ubisoft, maisons d\'édition) rappellent que la maîtrise du dessin d\'observation sur papier reste le socle irremplaçable face aux outils numériques.' }
+  { id: 'veille-8', cat: 'art', date: '2026-11-04 · Écoles d\'Art', badge: 'Pédagogie & Admissions', titre: 'L\'hybridation Papier Traditionnel & Numérique dans les Écoles Supérieures', sourceNom: 'GOBELINS & Estienne', sourceUrl: 'https://www.gobelins.fr/', norme: 'Carnet de croquis physique obligatoire avant toute modélisation ou PAO', resume: 'Les jurys d\'admission et les studios (Fortiche, Ubisoft, maisons d\'édition) rappellent que la maîtrise du dessin d\'observation sur papier reste le socle irremplaçable face aux outils numériques.' },
+  { id: 'veille-9', cat: 'eleves', date: '2026-11-28 · News Élèves', badge: 'JPO 2026-2027', titre: 'Calendrier des Journées Portes Ouvertes : Décembre 2026 à Février 2027', sourceNom: 'Écoles d\'Art & ONISEP', sourceUrl: 'https://www.ecole-estienne.paris/', norme: 'Inscription en ligne conseillée · Carnet de croquis', resume: 'Premiers rendez-vous dès le 5 décembre 2026 (Émile Cohl, Penninghen, Grafipolis, EMCA, ESMA) puis les 29 et 30 janvier 2027 pour Estienne, Gobelins, Duperré et Boulle.' }
 ];
 
 const DEFAULT_JOBS_OFFERS = VERIFIED_JOB_OFFERS;
@@ -30,17 +31,23 @@ const DEFAULT_CREATOR_SHOWCASE = [
 
 function getVeilleItems() { try { return [...JSON.parse(localStorage.getItem('croisee_veille_items_v1') || '[]'), ...DEFAULT_VEILLE_ITEMS]; } catch { return DEFAULT_VEILLE_ITEMS; } }
 function getCreatorShowcaseItems() { try { return [...JSON.parse(localStorage.getItem('croisee_creator_showcase_v1') || '[]'), ...DEFAULT_CREATOR_SHOWCASE]; } catch { return DEFAULT_CREATOR_SHOWCASE; } }
+let editingVeilleArticleId = null;
 function setVeilleCategoryFilter(cat) { currentVeilleCategory = cat; currentNewsPage = 1; renderVeilleView(); }
-async function editVeilleArticle(id) {
-  const item = window.__veilleArticles?.find(article => article.id === id);
-  if (!item || !String(id).startsWith('news-')) return;
-  const titre = window.prompt('Titre de l’article', item.titre);
-  if (titre === null || !titre.trim()) return;
-  const resume = window.prompt('Résumé de l’article', item.resume);
-  if (resume === null) return;
+function editVeilleArticle(id) {
+  editingVeilleArticleId = editingVeilleArticleId === id ? null : id;
+  renderVeilleView();
+}
+async function saveVeilleArticleEdit(e, id) {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const titre = f.titre.value.trim();
+  const resume = f.resume.value.trim();
+  if (!titre) return;
   try {
-    const response = await fetch('/api/news/' + encodeURIComponent(id), {method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({titre,resume})});
+    const response = await fetch('/api/news/' + encodeURIComponent(id), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ titre, resume }) });
     if (!response.ok) throw new Error('Modification refusée');
+    editingVeilleArticleId = null;
+    if (typeof showCustomToast === 'function') showCustomToast('Article mis à jour', 'La dépêche a été enregistrée.', 'success');
     renderVeilleView();
   } catch (error) { if (typeof showCustomToast === 'function') showCustomToast('Erreur', error.message, 'warning'); }
 }
@@ -95,7 +102,7 @@ async function renderVeilleView() {
           <p class="text-sm text-slate-300 leading-relaxed">Fil continu d'actualités techniques : nouveautés Adobe CC 2026, Blender Grease Pencil 3.0, Procreate Dreams 2, Krita 6, normes FOGRA51 / PDF/X-4 et vie d'atelier.</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 bg-[#111317] p-1.5 rounded-2xl border border-[#262b35] shrink-0">
-          ${[{ id: 'all', label: `Flux complet (${all.length})` }, { id: 'logiciels', label: 'Logiciels' }, { id: 'normes', label: 'Normes ISO' }, { id: 'atelier', label: 'Atelier 1:1' }, { id: 'art', label: 'Art & Écoles' }].map(c => `<button onclick="setVeilleCategoryFilter('${c.id}')" class="px-3 py-2 rounded-xl text-xs font-bold ${currentVeilleCategory === c.id ? 'bg-[#f8485e] text-white' : 'text-slate-300 hover:text-white'}">${c.label}</button>`).join('')}
+          ${[{ id: 'all', label: `Flux complet (${all.length})` }, { id: 'eleves', label: 'News Élèves & JPO' }, { id: 'logiciels', label: 'Logiciels' }, { id: 'normes', label: 'Normes ISO' }, { id: 'atelier', label: 'Atelier 1:1' }, { id: 'art', label: 'Art & Écoles' }].map(c => `<button onclick="setVeilleCategoryFilter('${c.id}')" class="px-3 py-2 rounded-xl text-xs font-bold ${currentVeilleCategory === c.id ? 'bg-[#f8485e] text-white' : 'text-slate-300 hover:text-white'}">${c.label}</button>`).join('')}
         </div>
       </div>
 
@@ -103,7 +110,7 @@ async function renderVeilleView() {
         <form onsubmit="addVeilleArticle(event)" class="p-5 rounded-2xl bg-[#181b21] border border-[#262b35] space-y-3">
           <h3 class="text-xs font-mono font-bold uppercase text-[#f8485e]">Publier dans le flux ACTU & NEWS (Admin)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <select name="cat" class="px-3 py-2 rounded-xl bg-[#111317] border border-[#262b35] text-xs text-white"><option value="logiciels">Logiciels & Outils</option><option value="normes">Normes & Prépresse</option><option value="atelier">Matériel & Atelier</option><option value="art">Art & Écoles</option></select>
+            <select name="cat" class="px-3 py-2 rounded-xl bg-[#111317] border border-[#262b35] text-xs text-white"><option value="eleves">News Élèves & JPO</option><option value="logiciels">Logiciels & Outils</option><option value="normes">Normes & Prépresse</option><option value="atelier">Matériel & Atelier</option><option value="art">Art & Écoles</option></select>
             <input name="badge" placeholder="Badge (ex. Mise à jour 2026)" required class="px-3 py-2 rounded-xl bg-[#111317] border border-[#262b35] text-xs text-white">
             <input name="sourceNom" placeholder="Nom de la source (ex. Adobe / W3C)" required class="px-3 py-2 rounded-xl bg-[#111317] border border-[#262b35] text-xs text-white">
             <input name="sourceUrl" type="url" placeholder="https://..." required class="px-3 py-2 rounded-xl bg-[#111317] border border-[#262b35] text-xs text-white">
@@ -128,8 +135,14 @@ async function renderVeilleView() {
               <span class="px-2.5 py-0.5 rounded bg-[#f8485e]/15 text-[#f8485e] font-mono text-xs font-bold">${item.badge}</span>
               <span class="text-xs font-mono text-emerald-400">${item.date}</span>
             </div>
-            <div class="flex items-start justify-between gap-3"><h2 class="text-lg font-bold text-white leading-snug">${item.titre}</h2>${isAdmin && String(item.id).startsWith('news-') ? `<button onclick="editVeilleArticle('${item.id}')" class="px-3 py-1 rounded-lg border border-emerald-500/40 text-emerald-300 text-xs">Modifier</button>` : ''}</div>
-            <p class="text-sm text-slate-300 leading-relaxed">${item.resume}</p>
+            <div class="flex items-start justify-between gap-3"><h2 class="text-lg font-bold text-white leading-snug">${item.titre}</h2>${isAdmin && String(item.id).startsWith('news-') ? `<button onclick="editVeilleArticle('${item.id}')" class="px-3 py-1 rounded-lg border border-emerald-500/40 text-emerald-300 text-xs">${editingVeilleArticleId === item.id ? 'Fermer' : 'Modifier'}</button>` : ''}</div>
+            ${editingVeilleArticleId === item.id ? `
+              <form onsubmit="saveVeilleArticleEdit(event, '${item.id}')" class="p-3 rounded-xl bg-[#111317] border border-[#262b35] space-y-2">
+                <input name="titre" value="${item.titre}" required class="w-full px-3 py-2 rounded-lg bg-[#181b21] border border-[#262b35] text-xs text-white">
+                <textarea name="resume" rows="2" required class="w-full px-3 py-2 rounded-lg bg-[#181b21] border border-[#262b35] text-xs text-white">${item.resume}</textarea>
+                <div class="flex justify-end gap-2"><button type="button" onclick="editVeilleArticle('${item.id}')" class="px-3 py-1.5 rounded-lg bg-[#262b35] text-xs text-slate-300">Annuler</button><button type="submit" class="px-3 py-1.5 rounded-lg bg-[#f8485e] text-xs font-bold text-white">Enregistrer</button></div>
+              </form>
+            ` : `<p class="text-sm text-slate-300 leading-relaxed">${item.resume}</p>`}
             <div class="pt-3 border-t border-[#262b35] flex flex-wrap items-center justify-between gap-3 text-xs">
               <span class="font-mono text-amber-300">Norme : ${item.norme}</span>
               <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-400 hover:underline">Source officielle : ${item.sourceNom} ↗</a>

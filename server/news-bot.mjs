@@ -10,7 +10,11 @@ const SEED_ARTICLES = [
   { id: 'news-106', cat: 'logiciels', badge: 'Peinture & Animation iPad', titre: 'Procreate Dreams 2 & Procreate 5.4 : Mini Flipbook amovible et Export Studio', source_nom: 'Savage Interactive', source_url: 'https://procreate.com/', norme: 'Animation 24 ips · Espace Display P3 / sRGB · Pression stylet', resume: 'Procreate Dreams évolue avec un Flipbook détachable pour dessiner image par image comme sur papier, le verrouillage de trame Scrub Lock et un nouvel Export Studio professionnel.', published_at: '2026-11-05 09:45', arrival_order: 103 },
   { id: 'news-107', cat: 'art', badge: 'Pédagogie & Admissions', titre: 'L\'hybridation Papier Traditionnel & Numérique dans les Écoles Supérieures', source_nom: 'GOBELINS & Estienne', source_url: 'https://www.gobelins.fr/', norme: 'Carnet de croquis physique obligatoire avant toute modélisation ou PAO', resume: 'Les jurys d\'admission et les studios (Fortiche, Ubisoft, maisons d\'édition) rappellent que la maîtrise du dessin d\'observation sur papier reste le socle irremplaçable face aux outils numériques.', published_at: '2026-11-04 15:10', arrival_order: 102 },
   { id: 'news-108', cat: 'logiciels', badge: 'Digital Painting Open-Source', titre: 'Krita 5.3 / 6.0 (Qt6) & Clip Studio Paint 3.x : Texte sur canevas et HDR', source_nom: 'Krita Foundation & Celsys', source_url: 'https://krita.org/', norme: 'Profils ICC CMJN / sRGB · Trait noir 600-1200 DPI pour la BD', resume: 'Krita modernise son moteur de texte directement sur le canevas et migre vers Qt6. Clip Studio Paint renforce ses outils de pose 3D anatomique et d\'export prépresse pour la bande dessinée.', published_at: '2026-11-02 18:00', arrival_order: 101 },
-  { id: 'news-109', cat: 'normes', badge: 'Norme Web & UI Design', titre: 'Norme d\'Accessibilité W3C WCAG 2.2 & Directive Européenne Accessibilité', source_nom: 'W3C WAI', source_url: 'https://www.w3.org/WAI/standards-guidelines/wcag/', norme: 'Contraste AA >= 4.5:1 (AAA >= 7:1) · Cibles tactiles >= 24px/44px', resume: 'Tout designer UI/UX et graphiste web doit vérifier mathématiquement le contraste typographique (minimum 4.5:1 pour le texte courant) et la taille minimale des zones cliquables.', published_at: '2026-10-28 12:00', arrival_order: 100 }
+  { id: 'news-109', cat: 'normes', badge: 'Norme Web & UI Design', titre: 'Norme d\'Accessibilité W3C WCAG 2.2 & Directive Européenne Accessibilité', source_nom: 'W3C WAI', source_url: 'https://www.w3.org/WAI/standards-guidelines/wcag/', norme: 'Contraste AA >= 4.5:1 (AAA >= 7:1) · Cibles tactiles >= 24px/44px', resume: 'Tout designer UI/UX et graphiste web doit vérifier mathématiquement le contraste typographique (minimum 4.5:1 pour le texte courant) et la taille minimale des zones cliquables.', published_at: '2026-10-28 12:00', arrival_order: 100 },
+  { id: 'news-110', cat: 'eleves', badge: 'News Élèves · JPO 2026-2027', titre: 'Calendrier des Journées Portes Ouvertes : Décembre 2026 à Février 2027', source_nom: 'Écoles d\'Art & ONISEP', source_url: 'https://www.ecole-estienne.paris/', norme: 'Inscription en ligne conseillée · Dossier de travaux & carnet de croquis', resume: 'Premiers rendez-vous dès le 5 décembre 2026 (Émile Cohl, Penninghen, Grafipolis, EMCA, ESMA) puis fin janvier 2027 pour les écoles publiques parisiennes (Estienne, Gobelins, Duperré, Boulle les 29 et 30 janvier).', published_at: '2026-11-28 10:00', arrival_order: 111 },
+  { id: 'news-111', cat: 'eleves', badge: 'News Élèves · Orientation', titre: 'Préparer son book et son carnet de croquis avant les entretiens d\'admission', source_nom: 'Estienne, Gobelins & Émile Cohl', source_url: 'https://www.cohl.fr/', norme: '15 à 20 planches variées · Observation sur le vif · Zéro copie pure', resume: 'Les jurys attendent des dessins d\'observation (mains, objets, perspectives, valeurs au crayon ou fusain) montrant votre démarche personnelle plutôt que des copies de mangas ou de photos.', published_at: '2026-11-26 14:00', arrival_order: 110 },
+  { id: 'news-112', cat: 'eleves', badge: 'News Élèves · Stage Atelier', titre: 'Cahier 09 & Rapport de stage : relier chaque exercice aux normes réelles', source_nom: 'Atelier GPO SARL', source_url: 'https://www.rolanddg.eu/fr', norme: '300 DPI · Fonds perdus 3 mm · CutContour · Nommage ISO', resume: 'Pensez à conserver vos captures de planches (crayon, vectoriel Bézier, gabarit 1:1) dès le Jour 1 pour illustrer les 10 parties de votre rapport de stage.', published_at: '2026-11-24 09:30', arrival_order: 109 },
+  { id: 'news-113', cat: 'eleves', badge: 'News Élèves · JPO URCA', titre: 'Journée Portes Ouvertes Université de Reims (URCA) : Samedi 30 janvier 2027', source_nom: 'Université de Reims Champagne-Ardenne', source_url: 'https://www.univ-reims.fr/', norme: 'JPO 30 janvier 2027 · Rappel prioritaire (Léo)', resume: 'Date à ne pas manquer : la Journée Portes Ouvertes de l\'Université de Reims Champagne-Ardenne (et formations rattachées comme l\'IUT de Troyes BUT MMI) se tient le samedi 30 janvier 2027.', published_at: '2026-11-28 22:00', arrival_order: 112 }
 ];
 
 const BOT_DAILY_POOL = [
@@ -101,14 +105,14 @@ export async function runNewsBotNow(allowNetwork = process.env.NODE_ENV !== 'tes
 
 export function startDailyNewsBotScheduler() {
   initExtendedTables();
+  if (process.env.NODE_ENV === 'test') return;
   const lastRun = db.prepare('SELECT ran_at FROM bot_runs ORDER BY id DESC LIMIT 1').get();
-  if (!lastRun && process.env.NODE_ENV !== 'test') {
+  const lastMs = lastRun?.ran_at ? Date.parse(lastRun.ran_at.replace(' ', 'T') + 'Z') : 0;
+  if (!lastRun || !Number.isFinite(lastMs) || Date.now() - lastMs > 6 * 3600000) {
     runNewsBotNow(true).catch(() => {});
   }
-  if (process.env.NODE_ENV !== 'test') {
-    const timer = setInterval(() => { runNewsBotNow(true).catch(() => {}); }, 24 * 60 * 60 * 1000);
-    if (typeof timer.unref === 'function') timer.unref();
-  }
+  const timer = setInterval(() => { runNewsBotNow(true).catch(() => {}); }, 6 * 60 * 60 * 1000);
+  if (typeof timer.unref === 'function') timer.unref();
 }
 
 export async function handleExtendedApiRoutes(req, res, url, path, u, isStaff, body, json, fail) {
@@ -166,7 +170,7 @@ export async function handleExtendedApiRoutes(req, res, url, path, u, isStaff, b
       articles: enriched,
       botStatus: {
         active: true,
-        schedule: 'Automatique · Toutes les 24h (Quotidien)',
+        schedule: 'Automatique · Toutes les 6h (Serveur 24/7)',
         lastRun: lastBot?.ran_at || '2026-11-10 08:00',
         lastAdded: lastBot?.added_count ?? 0,
         sources: lastBot?.sources || 'Adobe CC, FOGRA/ISO, Blender, Krita, Inkscape, GWG, Le Journal des Arts',

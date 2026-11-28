@@ -29,6 +29,58 @@ function getCourseAccessLabel(access) {
   return 'Pôle Dessin & Observation (Semaine 1)';
 }
 
+async function loadStagiaireNewsSlot() {
+  const slot = document.getElementById('stagiaire-student-news-slot');
+  if (!slot) return;
+  let items = [];
+  try {
+    const res = await fetch('/api/news');
+    if (res.ok) {
+      const data = await res.json();
+      items = (data.articles || []).filter(a => a.cat === 'eleves');
+      if (!items.length) items = (data.articles || []).slice(0, 3);
+    }
+  } catch {}
+  if (!items.length) {
+    items = [
+      { badge: 'JPO 2026-2027', date: '2026-11-28', titre: 'Calendrier des Journées Portes Ouvertes : Décembre 2026 à Février 2027', resume: 'Premières JPO dès le 5 décembre 2026 (Émile Cohl, Penninghen, Grafipolis, EMCA, ESMA) puis les 29 et 30 janvier 2027 pour Estienne, Gobelins, Duperré et Boulle.', sourceUrl: '', sourceNom: 'Annuaire Écoles' }
+    ];
+  }
+  const jpoList = Object.entries(window.SCHOOLS_JPO_DATA || {}).filter(([, v]) => v.hasConfirmedDate).slice(0, 4);
+  const esc = s => typeof escapeBackend === 'function' ? escapeBackend(String(s || '')) : String(s || '');
+  slot.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-3">
+        ${items.slice(0, 3).map(n => `
+          <article class="p-4 rounded-xl bg-[#111317] border border-[#262b35] flex flex-col justify-between space-y-2">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#f8485e]/15 text-[#f8485e] font-mono text-[10px] font-bold">${esc(n.badge)}</span>
+                <span class="text-[10px] font-mono text-emerald-400">${esc(n.date)}</span>
+              </div>
+              <h3 class="text-xs font-bold text-white leading-snug">${esc(n.titre)}</h3>
+              <p class="text-[11px] text-slate-300 leading-relaxed">${esc(n.resume)}</p>
+            </div>
+            ${n.sourceUrl ? `<a href="${esc(n.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-emerald-400 hover:underline pt-1">${esc(n.sourceNom || 'Source')} ↗</a>` : ''}
+          </article>
+        `).join('')}
+      </div>
+      <div class="lg:col-span-4 p-4 rounded-xl bg-[#111317] border border-[#f8485e]/40 flex flex-col justify-between space-y-2.5">
+        <div class="space-y-2">
+          <span class="text-[11px] font-mono font-bold uppercase text-[#f8485e] block">Prochaines Portes Ouvertes</span>
+          ${jpoList.map(([nom, jpo]) => `
+            <div class="text-[11px] border-b border-[#262b35] pb-1.5 last:border-0 last:pb-0">
+              <strong class="text-white block">${esc(nom.split(' (')[0])}</strong>
+              <span class="text-slate-300">${esc(jpo.dates)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" onclick="if(typeof setEcolesStatutFilter==='function')setEcolesStatutFilter('jpo'); showTab('ecoles');" class="w-full py-2 rounded-lg bg-[#f8485e] hover:bg-[#e0374c] text-white text-xs font-bold">Toutes les JPO 2026-2027 →</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderStagiaireDashboard() {
   const container = document.getElementById('stagiaire-dashboard-container');
   if (!container) return;
@@ -66,6 +118,18 @@ function renderStagiaireDashboard() {
           </button>
         </div>
       </div>
+
+      <!-- 1b. Section News pour les Élèves (JPO, Orientation & Atelier) -->
+      <section class="p-5 rounded-2xl bg-[#181b21] border border-[#262b35] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase text-[#f8485e]">News pour les Élèves · JPO 2026-2027 & Vie d'Atelier</span>
+            <h2 class="text-lg font-bold text-white">Actualités Orientation, Portes Ouvertes & Conseils</h2>
+          </div>
+          <button type="button" onclick="if(typeof setVeilleCategoryFilter==='function')setVeilleCategoryFilter('eleves'); showTab('veille');" class="px-3.5 py-2 rounded-xl bg-[#111317] hover:bg-[#262b35] border border-[#262b35] text-xs font-bold text-amber-300">Voir toutes les news élèves →</button>
+        </div>
+        <div id="stagiaire-student-news-slot" class="text-xs text-slate-400">Chargement des actualités élèves...</div>
+      </section>
 
       <!-- 2. Programme Officiel du Stage Graphiste 4 Semaines (J01 à J20) -->
       ${activeWeek ? `
@@ -227,8 +291,9 @@ function renderStagiaireDashboard() {
       </section>
     </div>
   `;
+  loadStagiaireNewsSlot();
 }
 
 if (typeof window !== 'undefined') {
-  Object.assign(window, { renderStagiaireDashboard, selectStageProgramWeek, stagiaireSubmitLesson, getCourseAccessLabel });
+  Object.assign(window, { renderStagiaireDashboard, selectStageProgramWeek, stagiaireSubmitLesson, getCourseAccessLabel, loadStagiaireNewsSlot });
 }

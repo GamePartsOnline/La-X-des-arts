@@ -105,12 +105,15 @@ function renderEcolesDirectoryPage(preserveFocus = false) {
   if (!container) return;
 
   const schools = window.SCHOOLS_DIRECTORY_DATA || [];
+  const jpoMap = window.SCHOOLS_JPO_DATA || {};
   const secteurs = window.SECTEURS_GEOGRAPHIQUES || [{ id: 'all', label: 'Tous' }];
   const q = currentEcolesSearchQuery.trim().toLowerCase();
 
   const matchesSearchAndStatut = s => {
-    const okStatut = currentEcolesStatut === 'all' || (currentEcolesStatut === 'cpf' ? (s.statut === 'cpf' || !!s.cpf) : s.statut === currentEcolesStatut);
-    const text = `${s.nom} ${s.ville} ${s.categorie} ${s.cursus} ${s.tarif || ''} ${(s.diplomes || []).join(' ')} ${s.cpf ? 'cpf compte formation t osa rncp' : ''}`.toLowerCase();
+    const jpo = s.jpo || jpoMap[s.nom];
+    const okStatut = currentEcolesStatut === 'all'
+      || (currentEcolesStatut === 'cpf' ? (s.statut === 'cpf' || !!s.cpf) : currentEcolesStatut === 'jpo' ? !!jpo?.hasConfirmedDate : s.statut === currentEcolesStatut);
+    const text = `${s.nom} ${s.ville} ${s.categorie} ${s.cursus} ${s.tarif || ''} ${jpo?.dates || ''} ${jpo?.lieu || ''} ${(s.diplomes || []).join(' ')} ${s.cpf ? 'cpf compte formation t osa rncp' : ''}`.toLowerCase();
     return okStatut && (!q || text.includes(q));
   };
 
@@ -118,6 +121,7 @@ function renderEcolesDirectoryPage(preserveFocus = false) {
   const activeRole = typeof getActiveRole === 'function' ? getActiveRole() : 'visiteur';
   const affKey = getTutoAffiliateKey();
   const cpfCount = schools.filter(s => s.statut === 'cpf' || s.cpf).length;
+  const jpoCount = schools.filter(s => (s.jpo || jpoMap[s.nom])?.hasConfirmedDate).length;
 
   container.innerHTML = `
     <div class="space-y-6">
@@ -144,7 +148,7 @@ function renderEcolesDirectoryPage(preserveFocus = false) {
             <input id="ecoles-search-input" type="search" value="${currentEcolesSearchQuery.replace(/"/g, '&quot;')}" oninput="handleEcolesSearchInput(this.value)" placeholder="Rechercher : CPF, RNCP37943, TOSA, Pyramyd, Gobelins, Paris, Lyon, 0 €..." class="w-full px-4 py-3 rounded-xl bg-[#111317] border border-[#262b35] focus:border-[#f8485e] text-sm text-white placeholder-slate-400 outline-none" />
           </div>
           <div class="lg:col-span-6 flex flex-wrap items-center gap-1.5 bg-[#111317] p-1.5 rounded-xl border border-[#262b35]">
-            ${[{ id: 'all', label: 'Tous' }, { id: 'public', label: 'Public (0 €)' }, { id: 'cfa', label: 'CFA Rémunéré' }, { id: 'cpf', label: `Formations CPF (${cpfCount})` }, { id: 'prive', label: 'Privé (RNCP)' }, { id: 'plateforme', label: 'En ligne' }].map(st => `<button type="button" onclick="setEcolesStatutFilter('${st.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${currentEcolesStatut === st.id ? 'bg-[#f8485e] text-white' : 'text-slate-300 hover:text-white'}">${st.label}</button>`).join('')}
+            ${[{ id: 'all', label: 'Tous' }, { id: 'jpo', label: `JPO 2026-2027 (${jpoCount})` }, { id: 'public', label: 'Public (0 €)' }, { id: 'cfa', label: 'CFA Rémunéré' }, { id: 'cpf', label: `Formations CPF (${cpfCount})` }, { id: 'prive', label: 'Privé (RNCP)' }, { id: 'plateforme', label: 'En ligne' }].map(st => `<button type="button" onclick="setEcolesStatutFilter('${st.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${currentEcolesStatut === st.id ? 'bg-[#f8485e] text-white' : 'text-slate-300 hover:text-white'}">${st.label}</button>`).join('')}
           </div>
         </div>
 
@@ -175,6 +179,7 @@ function renderEcolesDirectoryPage(preserveFocus = false) {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${filtered.map(s => {
             const finalUrl = s.url.includes('tuto.com') && affKey ? `${s.url}?cc=${encodeURIComponent(affKey)}` : s.url;
+            const jpo = s.jpo || jpoMap[s.nom];
             return `
               <div class="p-5 rounded-2xl bg-[#181b21] border border-[#262b35] hover:border-emerald-400 transition-all flex flex-col justify-between space-y-3.5">
                 <div class="space-y-2.5">
@@ -184,6 +189,16 @@ function renderEcolesDirectoryPage(preserveFocus = false) {
                     <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-mono uppercase text-slate-400">Coût / Tarif :</span><span class="text-xs font-mono font-bold ${s.statut === 'public' || s.statut === 'cfa' ? 'text-emerald-300' : 'text-amber-300'}">${s.tarif || 'Consulter le site'}</span></div>
                     <p class="text-xs text-slate-300 leading-snug"><strong class="text-white">Pourquoi ce tarif :</strong> ${s.pourquoiTarif || ''}</p>
                   </div>
+                  ${jpo ? `
+                    <div class="p-3 rounded-xl bg-[#111317] border ${jpo.hasConfirmedDate ? 'border-[#f8485e]/40' : 'border-[#262b35]'} space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono uppercase font-bold ${jpo.hasConfirmedDate ? 'text-[#f8485e]' : 'text-slate-400'}">Journées Portes Ouvertes 2026-2027</span>
+                        ${jpo.hasConfirmedDate ? '<span class="px-2 py-0.5 rounded bg-[#f8485e]/15 text-[#f8485e] text-[10px] font-mono font-bold">Dates publiées</span>' : ''}
+                      </div>
+                      <p class="text-xs text-white font-semibold">${jpo.dates}</p>
+                      <p class="text-[11px] text-slate-300">${jpo.lieu} · ${jpo.modalite}</p>
+                    </div>
+                  ` : ''}
                   <p class="text-xs text-slate-300 leading-relaxed">${s.cursus}</p>
                   <div class="flex flex-wrap gap-1.5">${(s.diplomes || []).map(d => `<span class="px-2 py-0.5 rounded bg-[#111317] border border-[#262b35] text-[11px] font-mono text-sky-300">${d}</span>`).join('')}</div>
                 </div>
@@ -196,6 +211,26 @@ function renderEcolesDirectoryPage(preserveFocus = false) {
           }).join('')}
         </div>
       `}
+
+      <section class="p-6 rounded-2xl bg-[#181b21] border border-[#262b35] space-y-4">
+        <div class="space-y-1">
+          <span class="text-xs font-mono font-bold uppercase text-[#f8485e] block">À connaître · Orientation & Réussite (Grand Est & National)</span>
+          <h2 class="text-xl font-bold text-white">Réseaux d'Accompagnement, Orientation & Services Étudiants</h2>
+          <p class="text-xs text-slate-300">Structures publiques et dispositifs gratuits pour préparer votre orientation, vos vœux Parcoursup et votre intégration dans le supérieur.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          ${(window.ORIENTATION_A_CONNAITRE || []).map(r => `
+            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-[#111317] border border-[#262b35] hover:border-[#f8485e] transition-all flex flex-col justify-between space-y-2">
+              <div class="space-y-1">
+                <span class="px-2 py-0.5 rounded bg-[#f8485e]/15 text-[#f8485e] font-mono text-[10px] font-bold inline-block">${r.tag}</span>
+                <h3 class="text-sm font-bold text-white leading-snug">${r.nom}</h3>
+                <p class="text-[11px] text-slate-300 leading-relaxed">${r.detail}</p>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-400 pt-1">Consulter le portail ↗</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
     </div>
   `;
 

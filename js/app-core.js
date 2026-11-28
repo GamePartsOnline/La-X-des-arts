@@ -43,7 +43,7 @@ function showTab(tabId) {
   const activeBtn = document.getElementById(`btn-${tabId}`);
   if (activeContent) activeContent.classList.remove('hidden');
   if (activeBtn) {
-    activeBtn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-[#252a36] text-white border border-[#363d4f] transition-all whitespace-nowrap';
+    activeBtn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-[#f8485e] text-white border border-[#f8485e] shadow-sm transition-all whitespace-nowrap';
   }
 
   if (tabId === 'visiteur' && typeof renderVisiteurView === 'function') renderVisiteurView();
