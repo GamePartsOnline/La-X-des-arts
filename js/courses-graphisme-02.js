@@ -52,7 +52,11 @@ const COURSES_GRAPHISME_P2 = [
     domain: "Mise en Page & Macro-Typographie",
     level: "Technique",
     duration: "30 min",
-    image: "assets/planche_pedagogique_shape_language.jpg",
+    image: "assets/prof-graph/corriges/Cours03_comparaison_flyer_mauvais_vs_bon.png",
+    profGraphFiles: {
+      corriges: ["assets/prof-graph/corriges/Cours03_comparaison_flyer_mauvais_vs_bon.png"],
+      exercices: ["assets/prof-graph/exercices/Cours03_Fichiers/texte_flyer.txt"]
+    },
     summary: "Méthode infaillible d'architecture de l'information : structuration stricte en 3 niveaux de lecture, calcul optique de l'interlignage à 135% et composition d'une affiche d'impact sans aucune image.",
     artist: {
       name: "Josef Müller-Brockmann & Emil Ruder",
@@ -132,7 +136,11 @@ const COURSES_GRAPHISME_P2 = [
     domain: "Colorimétrie & Physique de la Couleur",
     level: "Fondamental",
     duration: "25 min",
-    image: "assets/planche_pedagogique_gamut_masking.jpg",
+    image: "assets/prof-graph/corriges/Cours02_carte_visite_schema_zones.png",
+    profGraphFiles: {
+      corriges: ["assets/prof-graph/corriges/Cours02_carte_visite_schema_zones.png"],
+      exercices: ["assets/prof-graph/exercices/Cours02_Fichiers/coordonnees_client.txt"]
+    },
     summary: "Différence scientifique entre synthèse additive (RVB écran) et synthèse soustractive (CMJN encre papier). Maîtriser le gamut de reproduction, les profils colorimétriques ISO Coated v2 FOGRA39 et éviter les déconvenues d'impression.",
     artist: {
       name: "Johannes Itten (Bauhaus)",

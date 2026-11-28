@@ -6,7 +6,8 @@ const COURSES_DATA = [
   ...COURSES_DESSIN_P2,
   ...COURSES_GRAPHISME_P1,
   ...COURSES_GRAPHISME_P2,
-  ...COURSES_GRAPHISME_P3
+  ...COURSES_GRAPHISME_P3,
+  ...(typeof COURSES_GRAPHISME_P4 !== 'undefined' ? COURSES_GRAPHISME_P4 : [])
 ];
 
 // Helper pour retrouver un cours par son ID

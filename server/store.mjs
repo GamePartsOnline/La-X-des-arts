@@ -39,7 +39,7 @@ export const ROLE_META = {
 export function hash(password) { const salt=randomBytes(16).toString('hex'); return salt+':'+scryptSync(password,salt,64).toString('hex'); }
 export function verify(password, stored) { const [salt,key]=stored.split(':'); return timingSafeEqual(Buffer.from(key,'hex'),scryptSync(password,salt,64)); }
 const context=vm.createContext({window:{},localStorage:{getItem:()=>null}});
-for(const file of ['courses-dessin-01.js','courses-dessin-02.js','courses-graphisme-01.js','courses-graphisme-02.js','courses-graphisme-03.js','courses-data.js','stage-lessons-data.js']) vm.runInContext(readFileSync(resolve(root,'js',file),'utf8'),context);
+for(const file of ['courses-dessin-01.js','courses-dessin-02.js','courses-graphisme-01.js','courses-graphisme-02.js','courses-graphisme-03.js','courses-graphisme-04.js','courses-data.js','stage-lessons-data.js']) vm.runInContext(readFileSync(resolve(root,'js',file),'utf8'),context);
 export const courses=context.window.COURSES_DATA;
 export const lessons=context.window.DEFAULT_STAGE_LESSONS.map(l=>({...l,status:'a_faire',note:'Non évalué',commentAdmin:'',dateValidation:null}));
 export const isLockedAdmin=u=>u?.email==='admin@croisee-arts.local'||u?.role==='admin';

@@ -96,16 +96,16 @@ const COURSES_DESSIN_P1 = [
     id: "cours-d02-geometrie-perspective",
     num: "D-02",
     discipline: "dessin",
-    shortTitle: "Shape Language",
-    title: "Character Design : Shape Language & Silhouettes",
-    domain: "Conception Visuelle & Dynamique des Formes",
+    shortTitle: "Perspective & Volumes",
+    title: "Volumes Primaires & Perspective Spatiale",
+    domain: "Géométrie Descriptive & Construction 3D",
     level: "Fondamental",
     duration: "30 min",
     image: "assets/2026-11-12_cours-d02_V01.webp",
-    summary: "Planche d'instruction La Croisée des Arts : langage des formes primaires et dynamique de silhouette. Carré et rectangle (défense, masse, stabilité), triangle et angles vifs (éclaireur, vitesse, agilité), cercle et courbes (sage, bienveillance, fluidité).",
+    summary: "Inscrire tout volume complexe dans une boîte englobante en perspective à 1 ou 2 points de fuite sur la ligne d'horizon, avec ellipses justes.",
     artist: {
       name: "La Croisée des Arts",
-      quote: "La silhouette et la forme primaire dictent instantanément l'énergie et la lisibilité du personnage.",
+      quote: "Un volume crédible commence toujours par une boîte en perspective juste sur sa ligne d'horizon.",
       bio: "Planche pédagogique originale de l'école."
     },
     theory: [

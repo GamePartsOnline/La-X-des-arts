@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <g id="Impression">
+    <circle cx="120" cy="120" r="84" fill="#192d5a"/>
+    <polygon points="120,56 180,162 60,162" fill="#f8485e"/>
+    <circle cx="120" cy="126" r="24" fill="#ffffff"/>
+  </g>
+  <g id="Decoupe_CutContour">
+    <circle cx="120" cy="120" r="94" fill="none" stroke="#ff00ff" stroke-width="1"/>
+  </g>
+</svg>

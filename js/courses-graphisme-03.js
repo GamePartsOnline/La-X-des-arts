@@ -92,7 +92,11 @@ const COURSES_GRAPHISME_P3 = [
     domain: "Fabrication d'Atelier & Plotter Numérique",
     level: "Atelier Pro",
     duration: "30 min",
-    image: "assets/session_burton_encre.jpg",
+    image: "assets/prof-graph/corriges/Cours06_sticker_cutcontour_corrige.svg",
+    profGraphFiles: {
+      corriges: ["assets/prof-graph/corriges/Cours06_sticker_cutcontour_corrige.svg"],
+      exercices: ["assets/prof-graph/exercices/Cours06_Fichiers/logo_modele.svg"]
+    },
     summary: "Conception de fichiers pour impression et découpe vinyle : création du filet vectoriel magenta 100% nommé CutContour en ton direct et surimpression, débord d'encre technique de 2 mm et gestion de l'échenillage.",
     artist: {
       name: "Atelier GPO Découpe & Vinyle",

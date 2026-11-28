@@ -92,7 +92,11 @@ const COURSES_GRAPHISME_P1 = [
     domain: "Technologie Numérique & Chaîne PAO",
     level: "Fondamental",
     duration: "25 min",
-    image: "assets/session_bladerunner_lineart.jpg",
+    image: "assets/prof-graph/corriges/Cours01_comparaison_pixel_vs_vectoriel.png",
+    profGraphFiles: {
+      corriges: ["assets/prof-graph/corriges/Cours01_comparaison_pixel_vs_vectoriel.png", "assets/prof-graph/corriges/Cours01_logo_corrige.svg"],
+      exercices: ["assets/prof-graph/exercices/Cours01_Fichiers/logo_modele.png"]
+    },
     summary: "Différence fondamentale entre grille de pixels matricielle et formules mathématiques vectorielles. Comprendre la résolution, le redimensionnement infini et les formats de fichiers d'atelier.",
     artist: {
       name: "Atelier GPO PAO",
