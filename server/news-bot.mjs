@@ -46,6 +46,10 @@ export function initExtendedTables() {
 
 const RSS_FEEDS = [
   { name: 'Le Journal des Arts', url: 'https://www.lejournaldesarts.fr/rss.xml', cat: 'art', badge: 'Bot RSS · Art', norme: 'Actualité artistique' },
+  { name: 'Beaux Arts Magazine', url: 'https://www.beauxarts.com/feed/', cat: 'art', badge: 'Bot RSS · Beaux Arts', norme: 'Expositions & Culture visuelle' },
+  { name: 'étapes: Design & Culture', url: 'https://etapes.com/feed/', cat: 'art', badge: 'Bot RSS · Design Graphique', norme: 'Illustration, Typo & Édition' },
+  { name: 'Graphéine', url: 'https://www.grapheine.com/feed', cat: 'normes', badge: 'Bot RSS · Identité & Typo', norme: 'Logotype, Grille & Signalétique' },
+  { name: 'W3C Blog', url: 'https://www.w3.org/blog/feed/', cat: 'normes', badge: 'Bot RSS · Standards W3C', norme: 'WCAG 2.2 & Accessibilité Web' },
   { name: 'Blender.org', url: 'https://www.blender.org/feed/', cat: 'logiciels', badge: 'Bot RSS · Blender 3D/2D', norme: 'Pipeline Open-Source 2D/3D' },
   { name: 'Krita Official', url: 'https://krita.org/en/feed/', cat: 'logiciels', badge: 'Bot RSS · Krita Painting', norme: 'Digital Painting & CMJN' },
   { name: 'Inkscape News', url: 'https://inkscape.org/news/feed/', cat: 'logiciels', badge: 'Bot RSS · Inkscape Vector', norme: 'SVG & Découpe Vectorielle' }
@@ -54,7 +58,7 @@ const RSS_FEEDS = [
 function parseRssItems(xml, feedMeta) {
   const items = [];
   const blocks = xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi) || [];
-  for (const block of blocks.slice(0, 2)) {
+  for (const block of blocks.slice(0, 4)) {
     const title = (/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i.exec(block)?.[1] || '').replace(/<[^>]+>/g, '').trim();
     const link = (/<link[^>]*href=["']([^"']+)["']/i.exec(block)?.[1] || /<link[^>]*>([^<]+)<\/link>/i.exec(block)?.[1] || feedMeta.url).trim();
     const desc = (/<(description|summary|content)[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/\1>/i.exec(block)?.[2] || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 280);
@@ -99,7 +103,7 @@ export async function runNewsBotNow(allowNetwork = process.env.NODE_ENV !== 'tes
     if (info.changes > 0) { added++; nextOrder++; break; }
   }
 
-  db.prepare('INSERT INTO bot_runs(ran_at,fetched_count,added_count,sources) VALUES(?,?,?,?)').run(nowStr, fetched, added, 'Adobe CC, FOGRA/ISO, Blender, Krita, Inkscape, GWG, Le Journal des Arts');
+  db.prepare('INSERT INTO bot_runs(ran_at,fetched_count,added_count,sources) VALUES(?,?,?,?)').run(nowStr, fetched, added, 'Journal des Arts, Beaux Arts, étapes, Graphéine, W3C, Blender, Krita, Inkscape');
   return { ranAt: nowStr, fetchedCount: fetched, addedCount: added };
 }
 
