@@ -2,3 +2,7 @@ data/
 node_modules/
 .env
 .env.*
+
+# Memoire et notes d'infrastructure internes (ne pas publier)
+GEMINI.md
+docs/*cool*.md
